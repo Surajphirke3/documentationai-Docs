@@ -1,0 +1,133 @@
+---
+title: Configuration Options
+description: Customize your documentation space to fit your project's needs, including themes and access controls.
+---
+
+## Overview
+
+Tailor your Suraj phirke Documentation space to match your brand and requirements. Configure themes for visual appeal, set user permissions to control access, and integrate external tools for enhanced workflows. Start with the configuration file in your project root.
+
+<Callout kind="tip">
+  Back up your existing `config.json` before making changes to avoid disrupting your live documentation.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Themes" icon="palette" href="#themes">
+    Customize colors, fonts, and layouts.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Manage roles and access levels.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect with GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+## Theme and Branding
+
+Adjust your documentation's appearance using the `theme` section in `config.json`. Set primary colors, logos, and typography to align with your brand.
+
+<Steps>
+  <Step title="Update config.json" icon="edit-3">
+    Open your `config.json` file and modify the `theme` object.
+  </Step>
+  <Step title="Set brand color" icon="palette">
+    Use your brand color like `#3B82F6` for the primary accent.
+  </Step>
+  <Step title="Preview changes" icon="eye">
+    Save and reload your documentation site to see updates.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "logo": "/path/to/your-logo.svg",
+    "fontFamily": "Inter, sans-serif"
+  }
+}
+```
+
+```yaml
+theme:
+  primaryColor: "#3B82F6"
+  logo: /path/to/your-logo.svg
+  fontFamily: "Inter, sans-serif"
+```
+</CodeGroup>
+
+## User Permissions and Roles
+
+Control who can view, edit, or administer your documentation. Define roles in the `permissions` section.
+
+| Role       | View | Edit | Admin | Description                          |
+|------------|------|------|-------|--------------------------------------|
+| Guest      | Yes  | No   | No    | Read-only access to public pages.    |
+| Editor     | Yes  | Yes  | No    | Edit content without managing users. |
+| Admin      | Yes  | Yes  | Yes   | Full control including user roles.   |
+
+<Tabs>
+  <Tab title="Assign Editor" icon="user">
+    Add users to the editor role via the dashboard.
+
+    ```javascript
+    // Example API call
+    await fetch('/api/permissions', {
+      method: 'POST',
+      body: JSON.stringify({
+        userId: 'user-123',
+        role: 'editor'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Admin Setup" icon="shield">
+    Promote users to admin for full access.
+
+    ```bash
+    curl -X POST https://api.surajphirke.com/permissions \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"userId": "user-456", "role": "admin"}'
+    ```
+  </Tab>
+</Tabs>
+
+## Integrations with External Tools
+
+Connect your documentation to tools like GitHub for version control, Slack for notifications, or analytics services.
+
+<Expandable title="Advanced Integration Config" default-open="false">
+  Enable integrations in `config.json` under the `integrations` key. Use environment variables for secrets.
+
+  ```json
+  {
+    "integrations": {
+      "github": {
+        "repo": "your-org/your-docs",
+        "token": "YOUR_GITHUB_TOKEN"
+      },
+      "slack": {
+        "webhook": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+      }
+    }
+  }
+  ```
+
+  <Callout kind="alert">
+    Replace `YOUR_GITHUB_TOKEN` with a personal access token having repo read permissions.
+  </Callout>
+</Expandable>
+
+Customize further by adding custom CSS in the `customStyles` array for unique styling needs.
+
+```css
+/* Add to config.json under theme.customStyles */
+.primary-button {
+  background-color: #3B82F6;
+  border-radius: 8px;
+}
+```
+
+Your configuration now reflects your project's identity and security needs. Test all changes in a staging environment before production deployment.

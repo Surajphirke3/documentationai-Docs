@@ -1,0 +1,117 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using the documentation platform to resolve everyday queries.
+---
+
+## Overview
+
+You encounter common issues when managing documentation on the Suraj phirke platform. This page addresses troubleshooting access problems, shares best practices for document organization, and provides support contact details. Use the expandable sections below to find quick answers.
+
+<Callout kind="info">
+  Bookmark this page for ongoing reference. Search using `Ctrl+F` (`Cmd+F` on macOS) to locate specific topics quickly.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Access Issues" icon="shield" href="#troubleshooting">
+    Resolve login and permission errors.
+  </Card>
+  <Card title="Best Practices" icon="settings" href="#best-practices">
+    Organize and maintain your docs effectively.
+  </Card>
+  <Card title="Get Support" icon="help-circle" href="#support">
+    Contact the team for help.
+  </Card>
+</Columns>
+
+## Troubleshooting Access Issues
+
+Follow these steps to resolve common access problems.
+
+<Steps>
+  <Step title="Check Your Credentials" icon="user">
+    Verify your email and password. Reset if needed:
+
+    ```bash
+    # Use the forgot password link at login
+    curl -X POST https://api.surajphirke.com/auth/reset \
+      -H "Content-Type: application/json" \
+      -d '{"email": "user@example.com"}'
+    ```
+  </Step>
+  <Step title="Verify Permissions" icon="key">
+    Ensure your account has the required role. Admins grant access via the dashboard.
+  </Step>
+  <Step title="Clear Cache" icon="refresh-cw">
+    Clear browser cache and cookies, then reload the page.
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Why can't I edit documents?">
+    You lack editor permissions. Ask an admin to upgrade your role from viewer to editor.
+  </Expandable>
+  <Expandable title="What if two-factor authentication fails?">
+    Scan the QR code again or use backup codes provided during setup.
+  </Expandable>
+</ExpandableGroup>
+
+## Best Practices for Document Management
+
+Organize your documentation for easy navigation and collaboration.
+
+<Tabs>
+  <Tab title="Folder Structure" icon="folder">
+    Use hierarchical folders:
+
+    ```
+    docs/
+    ├── api/
+    │   ├── endpoints.mdx
+    │   └── authentication.mdx
+    ├── guides/
+    │   └── quickstart.mdx
+    └── changelog.mdx
+    ```
+
+    <Callout kind="tip">
+      Limit folder depth to three levels for better usability.
+    </Callout>
+  </Tab>
+  <Tab title="Version Control" icon="git-branch">
+    <CodeGroup tabs="Git,CLI">
+      ```bash
+      git add docs/*.mdx
+      git commit -m "Update API docs"
+      git push origin main
+      ```
+
+      ```bash
+      # CLI sync command
+      surajphirke sync --path ./docs --repo your-repo
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+| Practice              | Benefit                          | Tool Recommendation |
+|-----------------------|----------------------------------|---------------------|
+| Use consistent naming | Improves searchability           | Title Case for files |
+| Add tags              | Enables filtering                | `tags={["api", "guide"]}` |
+| Regular backups       | Prevents data loss               | Git + platform export |
+
+## Support and Contact Information
+
+Reach out for unresolved issues.
+
+<Columns cols={2}>
+  <Card title="Email Support" icon="mail" href="mailto:support@surajphirke.com">
+    For general inquiries. Response within 24 hours.
+  </Card>
+  <Card title="Discord Community" icon="message-circle" href="https://discord.gg/surajphirke" target="_blank">
+    Real-time help from users and devs.
+  </Card>
+</Columns>
+
+<Expandable title="Enterprise Support">
+  Premium plans include priority SLAs and dedicated managers. Contact sales@surajphirke.com.
+</Expandable>

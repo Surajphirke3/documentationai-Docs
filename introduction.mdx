@@ -1,0 +1,110 @@
+---
+title: Introduction to Suraj Phirke Documentation
+description: Welcome to Suraj Phirke's documentation platform, your centralized space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Suraj Phirke Documentation provides a modern platform where you create, organize, and share project documentation seamlessly. You access features like version control, collaborative editing, and customizable themes to streamline your team's workflow. This space supports Markdown, MDX components, and integrates with your existing tools for efficient knowledge management.
+
+<Columns cols={3}>
+  <Card title="Collaborative Editing" icon="users" href="/docs/collaboration">
+    Multiple team members edit documents in real-time with version history.
+  </Card>
+  <Card title="Custom Components" icon="code" href="/docs/components">
+    Use rich MDX components like Steps and Tabs for interactive guides.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="/docs/search">
+    Full-text search and sidebar navigation help you find content quickly.
+  </Card>
+</Columns>
+
+## Key Benefits for Project Teams
+
+You gain several advantages by using Suraj Phirke Documentation for your projects:
+
+<Callout kind="success">
+  Teams report 40% faster onboarding with structured, visual documentation.
+</Callout>
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Embed executable code snippets and API references directly in docs.
+  </Tab>
+  <Tab title="Product Managers" icon="bar-chart">
+    Track feature releases with changelog components and version tags.
+  </Tab>
+  <Tab title="Designers" icon="palette">
+    Apply consistent branding with custom colors and themes.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Follow these steps to set up your first documentation page:
+
+<Steps>
+  <Step title="Create a New Page" icon="file-plus">
+    Navigate to your workspace and select "New MDX Page".
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    Start with YAML frontmatter for title and description.
+  </Step>
+  <Step title="Insert Components" icon="puzzle">
+    Use components like `<Columns>` and `<Steps>` for rich layouts.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview changes and publish to share with your team.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Example: Fetch documentation content
+  const response = await fetch('https://api.surajphirke.com/docs/intro', {
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+  });
+  const data = await response.json();
+  console.log(data.title);
+  ```
+  ```python
+  # Example: Fetch documentation content
+  import requests
+  response = requests.get(
+      'https://api.surajphirke.com/docs/intro',
+      headers={'Authorization': 'Bearer YOUR_API_KEY'}
+  )
+  data = response.json()
+  print(data['title'])
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Maintain consistency across your documentation with these guidelines. Use the primary brand color `{ #3B82F6 }` for accents and links.
+
+| Element       | Color Value    | Usage Example                  |
+|---------------|----------------|-------------------------------|
+| Primary      | `{ #3B82F6 }` | Buttons, links, headings      |
+| Secondary    | `{ #1E40AF }` | Hover states, borders         |
+| Background   | `{ #FFFFFF }` | Page backgrounds              |
+| Text         | `{ #111827 }` | Body text, code               |
+
+<ExpandableGroup>
+  <Expandable title="Advanced Color Variables" default-open="false">
+    Define CSS variables for themes:
+
+    ```css
+    :root {
+      --primary-color: #3B82F6;
+      --secondary-color: #1E40AF;
+    }
+    ```
+
+    Apply them in your custom styles for buttons and icons.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Test color contrast with tools like WebAIM Contrast Checker to ensure accessibility.
+</Callout>

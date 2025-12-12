@@ -1,0 +1,133 @@
+---
+title: Quickstart Guide
+description: Get started quickly with setting up your documentation space and creating your first project docs.
+---
+
+## Overview
+
+Set up your Suraj phirke Documentation space in minutes. Follow these steps to create an account, log in, build a new documentation workspace, and upload your initial content. This guide uses the web interface, which works on all modern browsers.
+
+<Callout kind="tip">
+  Bookmark your dashboard at `https://app.surajphirke-docs.com` for quick access after setup.
+</Callout>
+
+## Prerequisites
+
+Ensure you have:
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: GitHub account for seamless integration
+
+## Get Started in 4 Steps
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit `https://app.surajphirke-docs.com/signup`.
+
+    Fill in your email, password, and display name. Verify your email via the confirmation link sent to your inbox.
+
+    <Image
+      src="https://example.com/signup-screenshot.png"
+      alt="Account creation form with email and password fields"
+      width="800"
+      height="500"
+    />
+  </Step>
+
+  <Step title="Log In" icon="log-in">
+    Return to the login page at `https://app.surajphirke-docs.com/login`.
+
+    <Tabs>
+      <Tab title="Web Browser" icon="globe">
+        Enter your credentials and click **Sign In**.
+      </Tab>
+      <Tab title="CLI (Advanced)" icon="terminal">
+        Install the CLI:
+
+        <CodeGroup tabs="npm,yarn">
+```bash
+npm install -g @surajphirke/docs-cli
+```
+```bash
+yarn global add @surajphirke/docs-cli
+```
+        </CodeGroup>
+
+        Authenticate:
+
+        ```bash
+        surajphirke-docs login --email your-email@example.com
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Create Documentation Space" icon="folder-plus">
+    From the dashboard, click **New Space**.
+
+    Enter a name like `My Project Docs`, select your brand color `#3B82F6`, and choose **Public** or **Private** visibility.
+
+    Click **Create**. Your space appears in the sidebar.
+  </Step>
+
+  <Step title="Upload Initial Content" icon="upload-cloud">
+    In your new space, click **Add Page** > **Markdown**.
+
+    Paste this sample `quickstart.mdx` content:
+
+    <CodeGroup tabs="MDX,Markdown">
+```mdx
+---
+title: Welcome
+description: Your first doc page.
+---
+
+## Hello World
+
+Start writing your docs here!
+```
+```markdown
+# Welcome
+
+Your first doc page.
+
+## Hello World
+
+Start writing your docs here!
+```
+    </CodeGroup>
+
+    Click **Publish**. Preview and share the live URL.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Explore these features to build out your docs:
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/docs/themes">
+    Apply your brand color `#3B82F6` and custom layouts.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/git-integration">
+    Connect GitHub for automatic syncs.
+  </Card>
+  <Card title="API Access" icon="api" href="/docs/api">
+    Programmatically manage spaces with REST endpoints.
+  </Card>
+</Columns>
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Login fails with invalid credentials">
+    Reset your password via the forgot link. Ensure 2FA is enabled for security.
+  </Expandable>
+  <Expandable title="Upload errors">
+    Check file size `<10MB` and valid Markdown syntax. Use the validator tool in settings.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Congratulations! You now have a live documentation space. Invite collaborators via the **Share** button.
+</Callout>

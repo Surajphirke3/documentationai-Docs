@@ -1,0 +1,153 @@
+---
+title: Changelog
+description: Track updates and improvements to the Suraj Phirke Documentation platform over time.
+---
+
+## Changelog Overview
+
+Welcome to the changelog for Suraj Phirke Documentation. You find a detailed history of all releases here, organized by version. Each entry highlights new features, improvements, bug fixes, and breaking changes. Stay informed to make the most of recent enhancements.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to receive notifications about new releases.
+</Callout>
+
+## Latest Updates
+
+Review the most recent changes below. You access full release notes, migration guides, and code examples for each version.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Enhanced performance and new collaboration tools.
+  </Card>
+  <Card title="v1.1.0" icon="settings" href="#v110">
+    Improved documentation workflows.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaborative editing for documentation pages.
+- Introduced version history with diff viewer.
+
+## Improvements
+
+- Optimized search indexing for `<50ms` query times.
+- Enhanced mobile responsiveness with better touch targets.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested `{code blocks}`.
+- Resolved authentication errors during session renewals.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Tabs and Steps components for better tutorials.
+- Added custom theming with brand color support (`#3B82F6`).
+
+## Improvements
+
+- Streamlined API for ParamField and ResponseField components.
+
+## Bug Fixes
+
+- Corrected parsing errors in Mermaid diagrams.
+- Patched cross-site scripting vulnerabilities in user inputs.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX documentation engine with 15+ components.
+- Full support for YAML frontmatter and JSX escaping.
+
+## Breaking Changes
+
+- Updated attribute syntax to require double quotes for strings.
+
+## Bug Fixes
+
+- Initial setup resolved common deployment issues.
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to update your Suraj Phirke Documentation instance.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Create a full backup of your current installation.
+
+    ```bash
+    tar -czf backup.tar.gz /path/to/docs
+    ```
+  </Step>
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="package">
+        ```bash
+        npm install suraj-phirke-docs@latest
+        ```
+      </Tab>
+      <Tab title="yarn" icon="package">
+        ```bash
+        yarn add suraj-phirke-docs@latest
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Review changelog for breaking changes and update your `{config.json}`.
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Restart services and verify functionality.
+  </Step>
+</Steps>
+
+## Code Migration Example
+
+See how code examples evolved. This shows a before-and-after for a common API call.
+
+<CodeGroup tabs="v1.0.0,v1.2.0">
+  ```javascript
+  // Legacy fetch
+  fetch('/api/docs', {
+    method: 'GET',
+    headers: { 'Authorization': 'Bearer ' + token }
+  });
+  ```
+  ```javascript
+  // Updated with async/await
+  const response = await fetch('/api/docs', {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  const data = await response.json();
+  ```
+</CodeGroup>
+
+<Expandable title="Full Migration Guide" default-open="false">
+
+You consult the detailed migration guide for v1.2.0. Key changes include stricter escaping for `{variables}` and `<components>` in prose.
+
+| Version | Key Migration Step | Impact |
+|---------|--------------------|--------|
+| v1.2.0 | Update JSX attributes | Medium |
+| v1.1.0 | Add alt text to images | Low |
+| v1.0.0 | Set up frontmatter | High |
+
+</Expandable>
+
+<Callout kind="tip">
+  Test updates in a staging environment before production deployment.
+</Callout>

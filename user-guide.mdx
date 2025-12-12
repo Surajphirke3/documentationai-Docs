@@ -1,0 +1,109 @@
+---
+title: User Guide
+description: Learn how to organize, edit, and collaborate on your project documentation within the platform.
+---
+
+## Overview
+
+You manage all your project documentation in Suraj phirke Documentation. Organize content into folders, use rich editing tools, and collaborate seamlessly with your team. This guide covers essential workflows to get you started quickly.
+
+<Columns cols={3}>
+  <Card title="Organize Documents" icon="folder" href="#organize">
+    Structure your docs with folders and pages.
+  </Card>
+  <Card title="Edit Content" icon="edit-3" href="#edit">
+    Format text, code, and media effortlessly.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaborate">
+    Share, review, and merge changes.
+  </Card>
+</Columns>
+
+## Organize Documents and Folders
+
+Create a clear structure for your documentation. Start by setting up folders for different sections like API references, user guides, and changelogs.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    Navigate to the root directory. Click the `+` button and select `New Folder`. Name it descriptively, such as `user-guides`.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside a folder, click `New Page`. Choose `MDX` for rich content or `Markdown` for simple text.
+  </Step>
+  <Step title="Rearrange" icon="move">
+    Drag and drop pages or folders to reorder. Use the outline view for a tree structure overview.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use nested folders sparingly to keep navigation simple. Aim for no more than three levels deep.
+</Callout>
+
+## Edit and Format Content
+
+Leverage the built-in editor for Markdown and MDX. Preview changes in real-time as you type.
+
+<Tabs>
+  <Tab title="Text Formatting" icon="type">
+    Apply bold with `**text**`, italics with `*text*`, or inline code with `` `code` ``.
+
+    ```markdown
+    # Heading 1 (avoid in pages)
+    ## Heading 2 (start here)
+
+    **Bold text** for emphasis.
+    *Italic text* for subtle notes.
+    `Inline code` like `npm install`.
+    ```
+  </Tab>
+  <Tab title="Code Blocks" icon="code">
+    Highlight syntax in multiple languages.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      async function fetchData(url) {
+        const response = await fetch(url);
+        return response.json();
+      }
+      ```
+      ```python
+      import requests
+
+      def fetch_data(url):
+          response = requests.get(url)
+          return response.json()
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Lists and Tables" icon="list">
+    Organize data effectively.
+
+    | Feature       | Description                  |
+    |---------------|------------------------------|
+    | Unordered     | Use `- Item` for bullets     |
+    | Ordered       | Use `1. Item` for numbers    |
+    | Tables        | Pipe syntax for columns      |
+  </Tab>
+</Tabs>
+
+## Collaborate with Your Team
+
+Invite team members and work together in real-time. Track changes and resolve conflicts easily.
+
+<ExpandableGroup>
+  <Expandable title="Invite Collaborators" default-open="true">
+    Go to workspace settings. Enter email addresses and assign roles: `Admin`, `Editor`, or `Viewer`. They receive an invite link.
+  </Expandable>
+  <Expandable title="Review Changes">
+    Use the version history panel. Compare diffs and revert if needed. Comments appear inline on pages.
+  </Expandable>
+  <Expandable title="Merge Requests">
+    For larger changes, create a merge request. Assign reviewers and discuss in the thread.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Enable notifications in settings to stay updated on mentions and edits.
+</Callout>
+
+Follow these steps to build and maintain professional documentation. Explore advanced features like custom themes with your brand color `#3B82F6` in settings.
